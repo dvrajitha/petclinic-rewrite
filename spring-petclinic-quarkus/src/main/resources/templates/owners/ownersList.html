@@ -1,0 +1,20 @@
+{#include layout.html}
+{#title}Owners List{/title}
+{#body}
+<h2>Owners</h2>
+<table class="table">
+    <thead><tr><th>Name</th><th>Address</th><th>City</th><th>Telephone</th><th>Pets</th></tr></thead>
+    <tbody>
+    {#for owner in owners}
+    <tr>
+        <td><a href="/owners/{owner.id}">{owner.firstName} {owner.lastName}</a></td>
+        <td>{owner.address}</td>
+        <td>{owner.city}</td>
+        <td>{owner.telephone}</td>
+        <td>{#for pet in owner.pets}{pet.name} {/for}</td>
+    </tr>
+    {/for}
+    </tbody>
+</table>
+{/body}
+{/include}

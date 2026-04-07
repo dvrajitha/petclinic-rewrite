@@ -1,0 +1,21 @@
+{#include layout.html}
+{#title}Owner Details{/title}
+{#body}
+<h2>{owner.firstName} {owner.lastName}</h2>
+<p>{owner.address}, {owner.city} | {owner.telephone}</p>
+<a href="/owners/{owner.id}/edit" class="btn btn-secondary">Edit Owner</a>
+<h3 class="mt-4">Pets</h3>
+{#for pet in owner.pets}
+<div class="card mb-2">
+    <div class="card-body">
+        <strong>{pet.name}</strong> — {pet.type.name}, born {pet.birthDate}
+        <a href="/owners/{owner.id}/pets/{pet.id}/visits/new" class="btn btn-sm btn-primary ms-2">Add Visit</a>
+        <ul class="mt-2">
+        {#for visit in pet.visits}<li>{visit.date}: {visit.description}</li>{/for}
+        </ul>
+    </div>
+</div>
+{/for}
+<a href="/owners/{owner.id}/pets/new" class="btn btn-primary mt-2">Add New Pet</a>
+{/body}
+{/include}

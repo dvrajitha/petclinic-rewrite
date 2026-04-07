@@ -1,0 +1,13 @@
+{#include layout.html}
+{#title}New Visit{/title}
+{#body}
+<h2>New Visit for {pet.name}</h2>
+<form method="post">
+    <div class="mb-3"><label>Date</label>
+        <input type="date" name="date" class="form-control"/></div>
+    <div class="mb-3"><label>Description</label>
+        <textarea name="description" class="form-control"></textarea></div>
+    <button type="submit" class="btn btn-primary">Add Visit</button>
+</form>
+{/body}
+{/include}

@@ -1,0 +1,17 @@
+{#include layout.html}
+{#title}Veterinarians{/title}
+{#body}
+<h2>Veterinarians</h2>
+<table class="table">
+    <thead><tr><th>Name</th><th>Specialties</th></tr></thead>
+    <tbody>
+    {#for vet in vets}
+    <tr>
+        <td>{vet.firstName} {vet.lastName}</td>
+        <td>{#for s in vet.specialties}{s.name} {/for}</td>
+    </tr>
+    {/for}
+    </tbody>
+</table>
+{/body}
+{/include}
